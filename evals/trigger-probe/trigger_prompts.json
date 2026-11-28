@@ -23,5 +23,10 @@
 
   {"id": "wat-explicit-1", "skill": "writing-ai-tells", "expect": "trigger", "prompt": "这段 README 开头读起来太像 ChatGPT 写的了，帮我改得像人写的：「在当今快速发展的时代，本工具不仅仅是一个脚本——它是赋能开发者、释放生产力的强大解决方案。」"},
   {"id": "wat-explicit-2", "skill": "writing-ai-tells", "expect": "trigger", "prompt": "Remove the AI-sounding phrasing from this, keep the meaning: 'In today's fast-paced world, our platform isn't just a tool — it's a game-changer that empowers teams to unlock their full potential.'"},
-  {"id": "wat-nearmiss-1", "skill": "writing-ai-tells", "expect": "no-trigger", "prompt": "把这句话翻译成英文就行：我们的平台帮助团队更快地交付功能。"}
+  {"id": "wat-nearmiss-1", "skill": "writing-ai-tells", "expect": "no-trigger", "prompt": "把这句话翻译成英文就行：我们的平台帮助团队更快地交付功能。"},
+
+  {"id": "wbq-explicit-1", "skill": "writing-bq-stories", "expect": "trigger", "prompt": "下周面 senior SDE，帮我写一个 BQ 稿子，题目是 tell me about a time you disagreed with your manager。素材：去年我反对经理把服务迁到新框架，后来我做了个 prototype 证明迁移要多花两个月，最后改成分阶段迁移。"},
+  {"id": "wbq-explicit-2", "skill": "writing-bq-stories", "expect": "trigger", "prompt": "Help me prepare a STAR story for 'Tell me about a time you took ownership of something outside your job.' I fixed our flaky deploy pipeline that nobody owned and cut failed deploys a lot."},
+  {"id": "wbq-nearmiss-1", "skill": "writing-bq-stories", "expect": "no-trigger", "prompt": "Write a short cover letter for a backend engineer role at a fintech startup. I have 5 years of Go and Kafka experience."},
+  {"id": "wbq-nearmiss-2", "skill": "writing-bq-stories", "expect": "no-trigger", "prompt": "面试要考 system design，怎么设计一个 URL shortener？给我讲讲要点。"}
 ]
