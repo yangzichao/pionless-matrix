@@ -34,8 +34,14 @@ Check these in order; most weak arguments fail on one of the first four.
 - For each gap: if the author fixed it, would your assessment change? If not, cut it.
 - Does each paragraph end with something the author can do?
 
-## Example
+## Examples
 
 Before: "The proposal has some potential concerns around performance that might need further consideration. Additionally, the evaluation could be more comprehensive."
 
 After: "The proposal claims the new index cuts query time for all tenants, but the benchmark ran only on tenant 7, whose table is 2 GB. Our three largest tenants are over 200 GB, where the index no longer fits in memory, so the gain may reverse. Rerun the benchmark on tenant 12, the largest, before rollout."
+
+A GRE Argument critique. It names the missing baseline first, then a second cause the data cannot separate, then the data that would close both gaps:
+
+Before: "The memo makes some interesting points, but its analysis could potentially be strengthened. There may be other factors at play, and a more holistic view of the data would help leadership make a data-driven decision."
+
+After: "The memo concludes that the new menu raised sales by 12 percent, but it reports no sales from the same months last year, so a normal spring rise would look the same. The restaurant also extended its hours in March, the month the menu changed, so the two changes are confounded: the data cannot say which one raised sales. To support its claim, the memo needs sales from the same season in earlier years and sales broken down by hour."

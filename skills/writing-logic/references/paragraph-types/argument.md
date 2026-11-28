@@ -34,8 +34,14 @@ A claim is ready when all of these hold:
 - Read only the first sentence of each argument paragraph in order. Together they should form the case.
 - For each piece of evidence: if it were false, would the claim be weaker? If not, it is decoration; cut it.
 
-## Example
+## Examples
 
 Before: "There are many reasons why Postgres might be a good choice here. It is widely used and has a strong ecosystem. It also offers good performance in many scenarios. Some might argue that DynamoDB scales better, but Postgres can scale too."
 
 After: "Use Postgres for the ledger. Every write touches two balances that must change together, and Postgres gives us that in one transaction; DynamoDB would need TransactWriteItems, which caps a transaction at 100 items and costs twice the write capacity. DynamoDB does scale further, but our peak is 400 writes per second, which a single Postgres primary handled in last month's load test with 70% CPU headroom."
+
+An argued opinion, GRE Issue style. The objection is answered by separating two things it treats as one, and the rare word *conflates* stays because no common word says that as exactly:
+
+Before: "Phones are a complex issue in today's education landscape, with many perspectives to consider. On one hand they can be distracting; on the other hand they empower students with access to information. Ultimately, schools should find a balanced approach that works for everyone."
+
+After: "Schools should ban phones during class, because a phone on the desk costs attention even when no one touches it. A student who knows a message may be waiting has to keep deciding not to look, and each decision takes a little of the attention the lesson needs. The usual objection, that students need phones for research and emergencies, conflates needing a phone with needing one's own phone in hand. Shared devices cover research and the school office covers emergencies, so the ban removes the cost and keeps the uses."
