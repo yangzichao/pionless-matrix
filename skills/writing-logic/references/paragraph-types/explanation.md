@@ -23,8 +23,14 @@ An explanation paragraph makes the reader understand how something works, so the
 - Give the reader a new input in your head. Could they predict the output from this paragraph alone?
 - Scan for any term used before it is defined. Fix the order.
 
-## Example
+## Examples
 
 Before: "The system uses a robust retry mechanism leveraging exponential backoff with jitter to ensure resilience. Failed requests are retried. The backoff helps avoid thundering herds."
 
 After: "When a request fails, the client waits and tries again, up to five times. The wait doubles each attempt (100 ms, 200 ms, 400 ms, and so on), plus a random 0–100 ms. The random part matters when a server restarts: without it, every client that failed at the same moment would retry at the same moment and knock the server over again."
+
+A concept explainer. It says what the thing does, follows the cause to its cost, and ends on a case the reader can check against their own product:
+
+Before: "Caching is a powerful paradigm that supercharges read performance while introducing some complexity around data freshness. Choosing the right TTL is a key consideration that depends on many factors."
+
+After: "A cache answers a read from a stored copy, so the read never reaches the database. When the data changes, the copy does not, and every reader gets the old value until the copy expires. A short expiry keeps answers fresh but sends more reads to the database; a long expiry protects the database but serves stale data. A price page that is a minute stale may be fine, while an account balance that is a minute stale is not."
