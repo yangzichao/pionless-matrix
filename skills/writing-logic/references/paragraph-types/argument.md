@@ -19,6 +19,14 @@ A claim is ready when all of these hold:
 - It takes a position. "Caching" is a topic; "cache at the edge, not in the service" is a claim.
 - Someone informed could disagree with it. "Reliability matters" fails.
 - It carries no hedge words ("may", "can sometimes", "in some cases", "it depends"). If the claim is true only under a condition, name the condition: "For read-heavy tables over 10 GB, partition by date."
+- It states a relation between two things, such as a cause, a confusion, or a tradeoff, not a property of one thing. "'Be clear' is vacuous advice" names a property; "Unclear sentences come from unclear thinking" names a cause, and the rest of the paragraph can build on it.
+
+## Moves
+
+A move is what the paragraph does to the reader's idea, with the topic removed. Name the move before drafting; these two are common, not the only ones.
+
+- **Move the problem upstream.** Show that the thing people try to fix is the result of an earlier cause, then point the fix at that cause. "Most writing advice fails because it describes the result instead of the cause. Unclear sentences come from unclear thinking, so the fix is to find the claim before choosing words."
+- **Split a conflation.** Show that the opposing view treats two things as one, then show that once they are separated, the conflict goes away. "The objection conflates needing a phone with needing one's own phone in hand; shared devices meet the first need without the second."
 
 ## Rules
 
@@ -32,6 +40,7 @@ A claim is ready when all of these hold:
 ## Check
 
 - Read only the first sentence of each argument paragraph in order. Together they should form the case.
+- Say the paragraph's move in one sentence with the topic removed. If the only move you can name is "claim, reason, objection", the paragraph restates a position without changing how the reader sees it; find the relation the claim should state.
 - For each piece of evidence: if it were false, would the claim be weaker? If not, it is decoration; cut it.
 
 ## Examples
