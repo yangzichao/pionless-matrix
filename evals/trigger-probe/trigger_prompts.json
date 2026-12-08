@@ -28,5 +28,9 @@
   {"id": "wbq-explicit-1", "skill": "writing-bq-stories", "expect": "trigger", "prompt": "下周面 senior SDE，帮我写一个 BQ 稿子，题目是 tell me about a time you disagreed with your manager。素材：去年我反对经理把服务迁到新框架，后来我做了个 prototype 证明迁移要多花两个月，最后改成分阶段迁移。"},
   {"id": "wbq-explicit-2", "skill": "writing-bq-stories", "expect": "trigger", "prompt": "Help me prepare a STAR story for 'Tell me about a time you took ownership of something outside your job.' I fixed our flaky deploy pipeline that nobody owned and cut failed deploys a lot."},
   {"id": "wbq-nearmiss-1", "skill": "writing-bq-stories", "expect": "no-trigger", "prompt": "Write a short cover letter for a backend engineer role at a fintech startup. I have 5 years of Go and Kafka experience."},
-  {"id": "wbq-nearmiss-2", "skill": "writing-bq-stories", "expect": "no-trigger", "prompt": "面试要考 system design，怎么设计一个 URL shortener？给我讲讲要点。"}
+  {"id": "wbq-nearmiss-2", "skill": "writing-bq-stories", "expect": "no-trigger", "prompt": "面试要考 system design，怎么设计一个 URL shortener？给我讲讲要点。"},
+
+  {"id": "uct-explicit-1", "skill": "ui-copy-trim", "expect": "trigger", "prompt": "设置页每个选项下面都有一行灰色小字，比如 Translate 下面写 \"Built-in\"，标题下面写 \"Four essentials. Add others to fit your work.\"，太 distracting 了，帮我清理一下这些 subtitle。"},
+  {"id": "uct-explicit-2", "skill": "ui-copy-trim", "expect": "trigger", "prompt": "Our onboarding screens have a caption under every title that just repeats it. Help me trim the copy and tell me what should move into a help tooltip."},
+  {"id": "uct-nearmiss-1", "skill": "ui-copy-trim", "expect": "no-trigger", "prompt": "把这几个按钮文案翻译成日文就行：Save, Cancel, Restore hidden actions。"}
 ]
