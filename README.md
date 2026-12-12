@@ -31,7 +31,15 @@ Local symlinks to a stable copy, for daily use on your own machine:
 bash scripts/install-stable-copy.sh
 ```
 
-This keeps a clean clone on `main` at `~/.local/share/pionless-matrix` and links every skill from it into `~/.claude/skills` (Claude Code) and `~/.agents/skills` (Codex and other hosts that read the shared folder). Hosts never read a development checkout, so switching branches or half-finished edits there do not reach them. Re-run it after each merge to `main` to update every host. `PIONLESS_INSTALL_DIR` moves the copy; `SKILL_LINK_DESTS` chooses other link folders.
+This keeps a clean clone on `main` at `~/.local/share/pionless-matrix` and links every core skill from it into `~/.claude/skills` (Claude Code) and `~/.agents/skills` (Codex and other hosts that read the shared folder). Hosts never read a development checkout, so switching branches or half-finished edits there do not reach them. Re-run it after each merge to `main` to update every host. `PIONLESS_INSTALL_DIR` moves the copy; `SKILL_LINK_DESTS` chooses other link folders.
+
+Skills that only some projects need are grouped into bundles (`metadata.bundle` in their frontmatter): `ui` has ui-copy-trim and `career` has writing-bq-stories. They are not linked globally. Turn bundles on inside a project:
+
+```bash
+bash ~/.local/share/pionless-matrix/scripts/use-skills.sh ui      # --list, --remove, --all
+```
+
+This links the bundle's skills into the project's `.claude/skills` and `.agents/skills` and keeps them out of its git status.
 
 `bash scripts/link-skills.sh` links straight from the checkout you run it in. Use it only to try a branch in your hosts; `--unlink` removes the links.
 
@@ -56,7 +64,8 @@ archive/                        retired skills, kept for reading only, never ins
 .claude-plugin/                 Claude Code marketplace + plugin manifest
 scripts/validate-skills.py      checks every skill (also runs in CI)
 scripts/install-stable-copy.sh  clean copy on main + local symlink install
-scripts/link-skills.sh          symlinks the skills of the checkout it runs in
+scripts/link-skills.sh          symlinks the core skills of the checkout it runs in
+scripts/use-skills.sh           turns skill bundles on or off for one project
 evals/trigger-probe/            checks Claude Code and Codex load the right skill per prompt
 docs/authoring/                 how to write a skill for this repo
 ```

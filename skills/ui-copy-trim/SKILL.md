@@ -3,6 +3,7 @@ name: ui-copy-trim
 description: Trim the text on an app or web screen. Delete subtitles and captions that restate their title, delete filler that tells the user nothing ("Built-in", "Four essentials. Add others to fit your work."), move detail a user needs once behind a "?" help button or into a sharper title, rewrite what stays (titles, buttons, errors, empty states), then redesign the layout the cuts changed and check it on screen. Use when the user asks to clean up, declutter, trim, or review UI copy, subtitles, captions, helper text, or tooltips, says a screen has too much text or distracting subtitles, or shares a screenshot and calls its copy filler; also "清理 subtitle", "副标题太多", "文案太啰嗦", "这些字没用", "放到问号里". Not for documents, emails, or translation; for prose, use the skill named writing-ai-tells.
 metadata:
   version: "0.1.0"
+  bundle: ui
 ---
 
 # UI copy trim

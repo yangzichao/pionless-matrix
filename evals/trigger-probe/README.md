@@ -6,7 +6,7 @@ Each prompt in `trigger_prompts.json` names one skill and expects it either to l
 
 ## Run it
 
-The hosts read skills from the install copy, so the probe tests whatever `scripts/install-stable-copy.sh` last installed. To probe a description change before merging, link the branch with `scripts/link-skills.sh`, run the probe, then re-run `scripts/install-stable-copy.sh`.
+The hosts read skills from the install copy, so the probe tests whatever `scripts/install-stable-copy.sh` last installed. The probe's folder is a fresh git repo with every bundle turned on through `scripts/use-skills.sh --all`, so bundled skills are probed too. To probe a description change before merging, link the branch with `scripts/link-skills.sh`, run the probe with `--skills-repo <checkout>` so the bundles come from the branch as well, then re-run `scripts/install-stable-copy.sh`.
 
 ```bash
 python3 evals/trigger-probe/run_trigger_probe.py
