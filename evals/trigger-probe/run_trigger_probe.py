@@ -29,6 +29,7 @@ from host_adapters import (
 
 PROBE_DIR = Path(__file__).resolve().parent
 PROMPTS_FILE = PROBE_DIR / "trigger_prompts.json"
+DEFAULT_SKILLS_REPO = Path(os.environ.get("PIONLESS_INSTALL_DIR", Path.home() / ".local/share/pionless-matrix"))
 TIMEOUT_SECONDS = 240
 
 
@@ -40,6 +41,8 @@ def parse_arguments():
     parser.add_argument("--only", nargs="+", default=[], help="prompt ids to run (default all)")
     parser.add_argument("--output-dir", type=Path, default=default_output)
     parser.add_argument("--parallel", type=int, default=4)
+    parser.add_argument("--skills-repo", type=Path, default=DEFAULT_SKILLS_REPO,
+                        help="repo whose bundled skills are turned on in the probe folder (default: the install copy)")
     return parser.parse_args()
 
 
@@ -92,6 +95,17 @@ def run_one(host, case, run_index, output_dir):
     }
 
 
+def turn_on_every_bundle(neutral_cwd, skills_repo):
+    """Bundled skills are not installed globally, so the probe folder opts into all of them, as a project would."""
+    use_skills = skills_repo / "scripts" / "use-skills.sh"
+    if not use_skills.exists():
+        raise SystemExit(f"error: {use_skills} not found; pass --skills-repo")
+    if not (neutral_cwd / ".git").exists():
+        subprocess.run(["git", "init", "-q", str(neutral_cwd)], check=True)
+    subprocess.run(["bash", str(use_skills), "--all", "--project", str(neutral_cwd)], check=True,
+                   stdout=subprocess.DEVNULL)
+
+
 def write_run_meta(arguments):
     versions = {}
     for host in arguments.hosts:
@@ -104,6 +118,7 @@ def main():
     arguments = parse_arguments()
     (arguments.output_dir / "cwd").mkdir(parents=True, exist_ok=True)
     (arguments.output_dir / "raw").mkdir(exist_ok=True)
+    turn_on_every_bundle(arguments.output_dir / "cwd", arguments.skills_repo)
     write_run_meta(arguments)
     cases = json.loads(PROMPTS_FILE.read_text(encoding="utf-8"))
     jobs = [(host, case, run_index, arguments.output_dir)

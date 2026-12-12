@@ -16,6 +16,7 @@ description: |
   named writing-logic.
 metadata:
   version: "0.1.0"
+  bundle: career
 ---
 
 # Writing BQ stories

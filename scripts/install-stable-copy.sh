@@ -8,7 +8,8 @@ DEFAULT_REMOTE="https://github.com/yangzichao/pionless-matrix.git"
 
 usage() {
   cat <<'EOF'
-Keep a separate, clean copy of this repo on main and link agent hosts to it.
+Keep a separate, clean copy of this repo on main and link agent hosts to its core skills.
+Bundled skills are turned on per project with scripts/use-skills.sh in the copy.
 
   bash scripts/install-stable-copy.sh            clone or fast-forward the copy, then link it
   bash scripts/install-stable-copy.sh --dry-run  print what would change

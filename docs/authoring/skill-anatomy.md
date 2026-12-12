@@ -31,7 +31,9 @@ metadata:
 - `name`: required. Lowercase letters, digits and hyphens, at most 64 characters, and identical to the folder name.
 - `description`: required, at most 1024 characters. Say what the skill does and when to use it. Hosts route on this text, so put the trigger phrases here, not in the body.
 - `compatibility`: optional. One line naming what the skill needs at runtime (for example `Needs shell access, git, and Chrome`).
-- `metadata`: optional. Only `version` is used in this repo. Bump the patch number for behavior fixes, the minor number for new capabilities.
+- `metadata`: optional. This repo uses two keys.
+  - `version`: bump the patch number for behavior fixes, the minor number for new capabilities.
+  - `bundle`: one lowercase word, such as `ui` or `career`, for a skill that only some projects need. Leave it out for a core skill that every project loads. See `layout-and-install.md`.
 
 Host-specific fields (`disable-model-invocation`, `allowed-tools`, `model` and similar) are allowed only when another host ignoring them is harmless. Never put a field that claims runtime authority, such as which agents it spawns or which model it runs on.
 

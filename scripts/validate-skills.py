@@ -15,7 +15,7 @@ MAX_NAME_LENGTH = 64
 MAX_DESCRIPTION_LENGTH = 1024
 SOFT_MAX_SKILL_MD_LINES = 300
 
-NESTED_MAP_PLACEHOLDER = "<map>"
+KNOWN_METADATA_KEYS = {"version", "bundle"}
 
 SKILL_NAME_PATTERN = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 INTERNAL_PATH_PATTERN = re.compile(
@@ -80,12 +80,25 @@ def parse_frontmatter(text):
                 block.append(lines[index].strip())
                 index += 1
             joiner = "\n" if value.startswith("|") else " "
-            fields[key] = joiner.join(part for part in block if part) if value else NESTED_MAP_PLACEHOLDER
+            fields[key] = joiner.join(part for part in block if part) if value else parse_nested_map(block)
             continue
-        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
-            value = value[1:-1]
-        fields[key] = value
+        fields[key] = unquote(value)
     return fields
+
+
+def unquote(value):
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+        return value[1:-1]
+    return value
+
+
+def parse_nested_map(block_lines):
+    nested = {}
+    for line in block_lines:
+        key_match = re.match(r"^([A-Za-z][\w-]*):\s*(.*)$", line)
+        if key_match:
+            nested[key_match.group(1)] = unquote(key_match.group(2).strip())
+    return nested
 
 
 def is_template_placeholder_link(target):
@@ -126,9 +139,36 @@ def check_frontmatter(skill_folder, report, seen_names):
         report.error(where, "frontmatter has no description")
     elif len(description) > MAX_DESCRIPTION_LENGTH:
         report.error(where, f"description is {len(description)} chars, limit is {MAX_DESCRIPTION_LENGTH}")
+    check_metadata(fields.get("metadata", {}), where, report)
     line_count = text.count("\n")
     if line_count > SOFT_MAX_SKILL_MD_LINES:
         report.warn(where, f"{line_count} lines; move branch-only detail into references/")
+
+
+def check_metadata(metadata, where, report):
+    if not isinstance(metadata, dict):
+        report.error(where, "metadata must be a map, such as 'metadata:' followed by indented 'version: ...'")
+        return
+    for key in sorted(set(metadata) - KNOWN_METADATA_KEYS):
+        report.warn(where, f"metadata.{key} is not used in this repo (known: {', '.join(sorted(KNOWN_METADATA_KEYS))})")
+    bundle = metadata.get("bundle")
+    if bundle is not None and not SKILL_NAME_PATTERN.match(bundle):
+        report.error(where, f"metadata.bundle '{bundle}' must be one lowercase-hyphenated word, such as 'ui'")
+
+
+def bundle_of(skill_folder):
+    fields = parse_frontmatter((skill_folder / "SKILL.md").read_text(encoding="utf-8")) or {}
+    metadata = fields.get("metadata", {})
+    return metadata.get("bundle", "") if isinstance(metadata, dict) else ""
+
+
+def bundle_summary(skill_folders):
+    bundles = {}
+    for folder in skill_folders:
+        bundles.setdefault(bundle_of(folder) or "core", []).append(folder.name)
+    core_count = len(bundles.pop("core", []))
+    parts = [f"{core_count} core"] + [f"{name}: {', '.join(members)}" for name, members in sorted(bundles.items())]
+    return "; ".join(parts)
 
 
 def check_markdown_files(skill_folder, report):
@@ -211,7 +251,8 @@ def main():
 
     for line in report.warnings + report.errors:
         print(line)
-    print(f"\n{len(skill_folders)} skills, {len(report.errors)} errors, {len(report.warnings)} warnings")
+    print(f"\n{len(skill_folders)} skills ({bundle_summary(skill_folders)}), "
+          f"{len(report.errors)} errors, {len(report.warnings)} warnings")
     return 1 if report.errors else 0
 
 
